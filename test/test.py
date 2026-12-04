@@ -22,7 +22,7 @@ async def test_project(dut):
 
     # Verify active-low reset
     await ClockCycles(dut.clk, 3)
-    await Timer(1, units="ns")
+    await Timer(8, units="ns")
     assert int(dut.uo_out.value) == 0
 
     # Release reset and enable counter
@@ -33,7 +33,7 @@ async def test_project(dut):
     # Verify counting and rollover
     for i in range(1, 21):
         await ClockCycles(dut.clk, 1)
-        await Timer(1, units="ns")
+        await Timer(8, units="ns")
 
         expected = i % 16
         actual = int(dut.uo_out.value)
@@ -50,7 +50,7 @@ async def test_project(dut):
 
     for i in range(5):
         await ClockCycles(dut.clk, 1)
-        await Timer(1, units="ns")
+        await Timer(8, units="ns")
         assert int(dut.uo_out.value) == 4
 
     dut._log.info("PASS: Counter holds when disabled")
@@ -60,7 +60,7 @@ async def test_project(dut):
     dut.rst_n.value = 0
 
     await ClockCycles(dut.clk, 2)
-    await Timer(1, units="ns")
+    await Timer(8, units="ns")
     assert int(dut.uo_out.value) == 0
 
     dut._log.info("PASS: Counter reset")
